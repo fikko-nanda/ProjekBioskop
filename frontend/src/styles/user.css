@@ -1,0 +1,582 @@
+/* ==========================================================================
+   GLOBAL VARIABLES & BASE STYLES
+   ========================================================================== */
+:root {
+  --user-accent: #ffcc00;
+  --user-accent-hover: #e6b800;
+  --user-bg: #0a0a0a;
+  --user-card-bg: #141414;
+  --user-border: #282828;
+  --user-text: #ffffff;
+  --user-text-muted: #888888;
+}
+
+.user-container {
+  min-height: 100vh;
+  background-color: var(--user-bg);
+  color: var(--user-text);
+  padding: 40px 5%;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.user-header {
+  margin-bottom: 30px;
+}
+
+.user-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  letter-spacing: 1px;
+}
+
+.user-subtitle {
+  color: var(--user-text-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Helpers */
+.text-center { text-align: center; }
+.font-mono { font-family: monospace; }
+.font-bold { font-weight: bold; }
+.font-semibold { font-weight: 600; }
+.text-white { color: #ffffff !important; }
+.text-muted { color: #aaaaaa !important; }
+.text-accent { color: #ffcc00 !important; }
+
+/* ==========================================================================
+   KONTROL PENCARIAN & FILTER E-TIKET
+   ========================================================================== */
+.search-filter-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin: 24px auto 12px auto;
+  max-width: 500px;
+  width: 100%;
+}
+
+.search-wrapper {
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 25px;
+  background-color: #1a1a1e;
+  border: 1px solid #33333e;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+  text-align: center;
+}
+
+.search-input::placeholder {
+  color: #71717a;
+}
+
+.search-input:focus {
+  border-color: #ffcc00;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+  background-color: #222228;
+}
+
+/* Tab Filter Container */
+.filter-tabs {
+  display: flex;
+  background-color: #1a1a1e;
+  border: 1px solid #2d2d38;
+  border-radius: 30px;
+  padding: 4px;
+  gap: 4px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Tombol Tab */
+.filter-tab {
+  flex: 1;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 20px;
+  color: #a1a1aa;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.filter-tab:hover {
+  color: #ffffff;
+}
+
+/* Tab Aktif (Tema Kuning) */
+.filter-tab.active {
+  background-color: #ffcc00;
+  color: #000000;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(255, 204, 0, 0.3);
+}
+
+/* ==========================================================================
+   KATALOG FILM (Catalog.tsx)
+   ========================================================================== */
+.catalog-header-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--user-border);
+  padding-bottom: 20px;
+}
+
+.catalog-search-input {
+  max-width: 280px;
+  border-radius: 25px;
+  padding: 12px 20px;
+  background-color: #1a1a1a;
+  border: 1px solid var(--user-border);
+  color: #fff;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.catalog-card {
+  background-color: var(--user-card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--user-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-5px);
+}
+
+.catalog-poster-wrapper {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  background-color: #202020;
+}
+
+.catalog-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catalog-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.catalog-movie-title {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog-movie-meta {
+  color: #aaaaaa;
+  font-size: 13px;
+  margin: 0 0 10px 0;
+}
+
+.catalog-price-tag {
+  font-weight: 800;
+  color: #ffcc00;
+  font-size: 16px;
+  margin: 0 0 16px 0;
+}
+
+.btn-user-primary {
+  width: 100%;
+  padding: 12px;
+  background-color: #ffcc00;
+  color: #000000;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-user-primary:hover {
+  background-color: #e6b800;
+}
+
+/* ==========================================================================
+   PEMILIHAN KURSI (SeatSelection.tsx)
+   ========================================================================== */
+.seat-selection-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.cinema-screen {
+  background: linear-gradient(180deg, #ffcc00 0%, rgba(255, 204, 0, 0.1) 100%);
+  color: #000;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding: 10px 0;
+  margin: 25px 0 35px 0;
+  border-radius: 6px 6px 20px 20px;
+  box-shadow: 0 4px 20px rgba(255, 204, 0, 0.4);
+  text-align: center;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.seat-item {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.seat-available {
+  background-color: #28a745 !important;
+  color: #ffffff !important;
+  cursor: pointer;
+}
+
+.seat-available:hover {
+  background-color: #218838 !important;
+  transform: scale(1.08);
+}
+
+.seat-selected {
+  background-color: #ffcc00 !important;
+  color: #000000 !important;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(255, 204, 0, 0.9);
+  transform: scale(1.1);
+}
+
+.seat-unavailable {
+  background-color: #dc3545 !important;
+  color: #ffffff !important;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+.legend-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.checkout-action-wrapper {
+  text-align: center;
+}
+
+.btn-checkout {
+  padding: 14px 40px;
+  background-color: #ffcc00 !important;
+  color: #000000 !important;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+}
+
+.btn-checkout:hover:not(:disabled) {
+  background-color: #e6b800 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 204, 0, 0.5);
+}
+
+.btn-checkout:disabled {
+  background-color: #333333 !important;
+  color: #777777 !important;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   DESAIN E-TIKET CINEMA VIP MEWAH (Profile.tsx)
+   ========================================================================== */
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.e-ticket-card {
+  background: linear-gradient(145deg, #18181c 0%, #0d0d0f 100%);
+  border: 1px solid rgba(255, 204, 0, 0.25);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 204, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.e-ticket-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 204, 0, 0.15);
+  border-color: rgba(255, 204, 0, 0.5);
+}
+
+/* Akses Garis Warna Status */
+.e-ticket-card.paid {
+  border-top: 4px solid #22c55e;
+}
+
+.e-ticket-card.pending {
+  border-top: 4px solid #ffcc00;
+}
+
+.e-ticket-card.canceled {
+  border: 1px solid #ef4444;
+  border-top: 4px solid #ef4444;
+}
+
+/* Header Tiket */
+.e-ticket-header {
+  padding: 18px 24px 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px dashed #333;
+}
+
+.e-ticket-brand {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: #ffcc00;
+  text-transform: uppercase;
+}
+
+/* Body Tiket */
+.e-ticket-body {
+  padding: 16px 24px 20px 24px;
+  flex-grow: 1;
+}
+
+.e-ticket-id {
+  font-family: monospace;
+  font-size: 12px;
+  color: #777777;
+  margin-bottom: 6px;
+}
+
+.e-ticket-movie {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 18px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+/* Grid Informasi Tiket */
+.e-ticket-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item.full-width {
+  grid-column: span 2;
+}
+
+.info-label {
+  font-size: 10px;
+  color: #888888;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Garis Pemisah Putus Tiket */
+.ticket-divider {
+  border-top: 2px dashed #2a2a30;
+  margin: 0 15px;
+  position: relative;
+}
+
+/* Notch Potongan Samping Tiket Cinema */
+.ticket-notch {
+  position: absolute;
+  top: 175px;
+  width: 20px;
+  height: 20px;
+  background-color: #0a0a0a;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.notch-left {
+  left: -10px;
+  border-right: 1px solid rgba(255, 204, 0, 0.25);
+}
+
+.notch-right {
+  right: -10px;
+  border-left: 1px solid rgba(255, 204, 0, 0.25);
+}
+
+/* Footer Tiket */
+.e-ticket-footer {
+  padding: 16px 24px;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #252528;
+}
+
+.e-ticket-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffcc00;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+.status-paid {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.status-pending {
+  background-color: rgba(255, 204, 0, 0.15);
+  color: #ffcc00;
+  border: 1px solid rgba(255, 204, 0, 0.4);
+}
+
+.status-badge.status-canceled {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+}
+
+/* Tombol Aksion VIP */
+.btn-vip-pdf {
+  padding: 9px 20px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-vip-pdf:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+}
+
+.btn-vip-pay {
+  padding: 9px 20px;
+  background: linear-gradient(135deg, #ffcc00 0%, #e6b800 100%);
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-vip-pay:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 204, 0, 0.5);
+}
